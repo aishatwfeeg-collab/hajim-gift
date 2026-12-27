@@ -222,13 +222,36 @@
       gap: 8px;
       background: linear-gradient(45deg, #ff4d6d, #c9184a);
       color: white;
+      border: none;
       text-decoration: none;
       padding: 14px 28px;
       font-size: 16px;
       font-weight: 700;
+      font-family: 'Cairo', sans-serif;
       border-radius: 50px;
       box-shadow: 0 8px 20px rgba(201, 24, 74, 0.25);
       width: 100%;
+      cursor: pointer;
+    }
+
+    /* زر الصوت العايم في الزاوية */
+    #floatingMusicBtn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff4d6d, #c9184a);
+      color: white;
+      border: 2px solid #fff;
+      font-size: 20px;
+      box-shadow: 0 6px 18px rgba(201, 24, 74, 0.35);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
     }
 
     /* القلوب */
@@ -246,6 +269,11 @@
   </style>
   </head>
   <body>
+    <!-- ملف الأغنية -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
     <!-- 1. شاشة القفل -->
     <div id="lockScreen">
       <div class="lock-card">
@@ -253,10 +281,10 @@
         <p>أدخل تاريخنا المميز لتفتح هديتك:</p>
         <input type="number" id="passInput" class="lock-input" placeholder="•••••••">
         <button class="lock-btn" onclick="unlock()">افتح الهدية ✨</button>
-        <p id="errorMsg">
-        </p>
+        <p id="errorMsg"></p>
       </div>
     </div>
+
     <!-- 2. المحتوى الرئيسي -->
     <div id="mainContent">
       <div class="tag">28 / 8 / 2023 ✨</div>
@@ -312,21 +340,49 @@
           <button class="ow-btn" onclick="showMessage('sad')">🤍 افتح لمّا تكون متضايق</button>
           <button class="ow-btn" onclick="showMessage('why')">✨ سبب حبي ليك</button>
         </div>
-        <div id="owResult">
-        </div>
+        <div id="owResult"></div>
       </div>
-      <!-- الأغنية -->
-      <a class="music-btn" href="https://www.youtube.com/results?search_query=يا+حبيبي+الانا+امنتو" target="_blank">
-        🎵 اسمع أغنيتنا: يا حبيبي الأنا أمنتو
-      </a>
+      <!-- زر الأغنية -->
+      <button id="musicControlBtn" class="music-btn" onclick="toggleMusic()">
+        ⏸️ إيقاف الأغنية: يا حبيبي الأنا أمنتو
+      </button>
     </div>
+
+    <!-- زر الصوت العايم -->
+    <button id="floatingMusicBtn" onclick="toggleMusic()" title="تشغيل/إيقاف الأغنية">🔊</button>
+
     <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicControlBtn = document.getElementById('musicControlBtn');
+    const floatingMusicBtn = document.getElementById('floatingMusicBtn');
+
+    function updateMusicButtons() {
+      if (bgMusic.paused) {
+        musicControlBtn.innerText = '▶️ تشغيل الأغنية: يا حبيبي الأنا أمنتو';
+        floatingMusicBtn.innerText = '🔇';
+      } else {
+        musicControlBtn.innerText = '⏸️ إيقاف الأغنية: يا حبيبي الأنا أمنتو';
+        floatingMusicBtn.innerText = '🔊';
+      }
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(updateMusicButtons).catch(() => {});
+      } else {
+        bgMusic.pause();
+        updateMusicButtons();
+      }
+    }
+
     function unlock() {
       const input = document.getElementById('passInput').value.trim();
       const error = document.getElementById('errorMsg');
       if (input === '2882023' || input === '28082023') {
         document.getElementById('lockScreen').style.display = 'none';
         document.getElementById('mainContent').style.display = 'block';
+        floatingMusicBtn.style.display = 'flex';
+        bgMusic.play().then(updateMusicButtons).catch(updateMusicButtons);
         burstHearts();
       } else {
         error.innerText = 'حاول تاني! التاريخ هو: 2882023 😉';
