@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حاااجِجججم ♥️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #f8edeb 50%, #ffe3ec 100%);
+      min-height: 100vh;
+      color: #4a2c2a;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    /* شاشة القفل */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #2b1d20 0%, #4a2c31 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
+      color: white;
+    }
+    .lock-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 25px;
+      padding: 35px 25px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    .lock-card h2 { font-size: 22px; margin-bottom: 10px; color: #ffccd5; }
+    .lock-card p { font-size: 14px; margin-bottom: 20px; color: #f8edeb; }
+    .lock-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ffccd5;
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+      outline: none;
+    }
+    .lock-btn {
+      width: 100%;
+      background: linear-gradient(45deg, #ff4d6d, #c9184a);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+    #errorMsg { color: #ff8fa3; font-size: 13px; margin-top: 10px; }
+
+    /* المحتوى الرئيسي */
+    #mainContent {
+      display: none;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 30px 18px 50px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fff;
+      color: #c9184a;
+      font-size: 13px;
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 1px solid #f4c2c2;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    /* الظرف التفاعلي */
+    .envelope-container {
+      margin: 20px auto 30px;
+      cursor: pointer;
+    }
+    .envelope {
+      background: #1a1a1a;
+      border: 2px solid #3a3a3a;
+      border-radius: 18px;
+      padding: 25px 20px;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    .letter {
+      background: #fffdf9;
+      border-radius: 12px;
+      padding: 25px 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border: 1px solid #f0e6d2;
+    }
+    .letter-date {
+      font-family: 'Amiri', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #8d6e63;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+    .letter-text {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      line-height: 2;
+      color: #2b1d20;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .letter-sign {
+      font-family: 'Cairo', sans-serif;
+      font-size: 18px;
+      color: #c9184a;
+      font-weight: 700;
+    }
+    .open-hint {
+      color: #ffccd5;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    /* الكروت */
+    .section-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #f4c2c2;
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(214, 114, 128, 0.12);
+    }
+    .section-title {
+      font-size: 16px;
+      color: #c9184a;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .box {
+      background: #fff5f7;
+      border: 1px solid #ffd6e0;
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+    .box span { display: block; font-size: 19px; font-weight: 700; color: #c9184a; }
+    .box small { font-size: 11px; color: #8d6e63; }
+
+    /* صورة الألبوم الواحدة */
+    .single-photo-card {
+      background: #fff;
+      padding: 12px 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 1px solid #f0e6e8;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .single-photo-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .single-photo-card p {
+      font-size: 14px;
+      color: #6b3b3e;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    /* أزرار افتح لما... */
+    .open-when-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ow-btn {
+      background: #fff5f7;
+      border: 1.5px solid #ffccd5;
+      color: #6b3b3e;
+      padding: 12px;
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #owResult {
+      margin-top: 14px;
+      padding: 14px;
+      background: #fff0f3;
+      border-radius: 12px;
+      border-right: 4px solid #c9184a;
+      font-size: 14px;
+      line-height: 1.8;
+      display: none;
+    }
+
+    /* زر الأغنية */
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(45deg, #ff4d6d, #c9184a);
+      color: white;
+      text-decoration: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(201, 24, 74, 0.25);
+      width: 100%;
+    }
+
+    /* القلوب */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff758f;
+      animation: fall linear infinite;
+      z-index: 1;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+  </head>
+  <body>
+    <!-- 1. شاشة القفل -->
+    <div id="lockScreen">
+      <div class="lock-card">
+        <h2>هدية خاصة جداً ♥️</h2>
+        <p>أدخل تاريخنا المميز لتفتح هديتك:</p>
+        <input type="number" id="passInput" class="lock-input" placeholder="•••••••">
+        <button class="lock-btn" onclick="unlock()">افتح الهدية ✨</button>
+        <p id="errorMsg">
+        </p>
+      </div>
+    </div>
+    <!-- 2. المحتوى الرئيسي -->
+    <div id="mainContent">
+      <div class="tag">28 / 8 / 2023 ✨</div>
+      <!-- الظرف التفاعلي -->
+      <div class="envelope-container" onclick="burstHearts()">
+        <div class="envelope">
+          <div class="letter">
+            <div class="letter-date">January . 1 . 2027</div>
+            <div class="letter-text">
+              عام جديد برفقتك<br>
+              عام جديد وأنت بجانبي
+            </div>
+            <div class="letter-sign">حاااجِجججم ♥️</div>
+          </div>
+          <div class="open-hint">اضغط على البطاقة لتطاير القلوب ❤️</div>
+        </div>
+      </div>
+      <!-- العدّاد الزمني -->
+      <div class="section-card">
+        <div class="section-title">كم مرّ على حكايتنا لحد الآن:</div>
+        <div class="counter">
+          <div class="box">
+            <span id="days">0</span>
+            <small>يوم</small>
+          </div>
+          <div class="box">
+            <span id="hours">0</span>
+            <small>ساعة</small>
+          </div>
+          <div class="box">
+            <span id="minutes">0</span>
+            <small>دقيقة</small>
+          </div>
+          <div class="box">
+            <span id="seconds">0</span>
+            <small>ثانية</small>
+          </div>
+        </div>
+      </div>
+      <!-- صورة الألبوم -->
+      <div class="section-card">
+        <div class="section-title">يداً بيد.. دايماً مع بعض ♥️</div>
+        <div class="single-photo-card">
+          <img src="photo1.jpg" alt="صورتنا" onerror="this.src='https://via.placeholder.com/300x400/ffe3ec/c9184a?text=photo1.jpg'">
+          <p>Another year with you ✨</p>
+        </div>
+      </div>
+      <!-- افتح لمّا... -->
+      <div class="section-card">
+        <div class="section-title">رسائل صغيرة لك — افتح لمّا:</div>
+        <div class="open-when-btns">
+          <button class="ow-btn" onclick="showMessage('miss')">💌 افتح لمّا تشتاق لي</button>
+          <button class="ow-btn" onclick="showMessage('sad')">🤍 افتح لمّا تكون متضايق</button>
+          <button class="ow-btn" onclick="showMessage('why')">✨ سبب حبي ليك</button>
+        </div>
+        <div id="owResult">
+        </div>
+      </div>
+      <!-- الأغنية -->
+      <a class="music-btn" href="https://www.youtube.com/results?search_query=يا+حبيبي+الانا+امنتو" target="_blank">
+        🎵 اسمع أغنيتنا: يا حبيبي الأنا أمنتو
+      </a>
+    </div>
+    <script>
+    function unlock() {
+      const input = document.getElementById('passInput').value.trim();
+      const error = document.getElementById('errorMsg');
+      if (input === '2882023' || input === '28082023') {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+        burstHearts();
+      } else {
+        error.innerText = 'حاول تاني! التاريخ هو: 2882023 😉';
+      }
+    }
+
+    function showMessage(type) {
+      const box = document.getElementById('owResult');
+      const messages = {
+        miss: 'أول ما تشتاق لي اتصل عليّ أو اكتب لي طوالي، ما تخلي الشوق في قلبك.. أنا دايماً مستنياك وقلبي مفتوح ليك ✨',
+        sad: 'لو اليوم كان صعب عليك، افتكر بس إن في زول هنا بيدعي ليك في كل وقت وبيحبك أكتر مما تتخيل. ضحكتك عندي بالدنيا كلها ✨',
+        why: 'لأنك الأمان والونس والسند في الدنيا دي. معاك برتاح وبكون على طبيعتي، ودايماً بتخليني أحس إني أغلى حاجة عندك 🤍'
+      };
+      box.innerText = messages[type];
+      box.style.display = 'block';
+    }
+
+    const startDate = new Date("2023-08-28T00:00:00").getTime();
+    function updateCounter() {
+      const now = new Date().getTime();
+      const diff = now - startDate;
+      document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '♥️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      heart.style.fontSize = (Math.random() * 14 + 12) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    function burstHearts() {
+      for (let i = 0; i < 15; i++) setTimeout(createHeart, i * 100);
+    }
+    setInterval(createHeart, 800);
+  </script>
+  </body>
+</html>
